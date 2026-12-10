@@ -18,6 +18,11 @@ by this image.
 | **tflint** | 0.54.0 | Linter for finding errors and enforcing best practices |
 | **checkov** | 3.2.495 | Static analysis for infrastructure-as-code security scanning |
 | **azcopy** | 10.34.2 | Copies saved plans to and from the plan store in Azure Blob Storage |
+| **aws** | 2.22.10 (Alpine package) | The `kubernetes` and `helm` providers of EKS stacks authenticate with `aws eks get-token` |
+| **az** | 2.94.1 | Azure CLI, for provider `exec` authentication and diagnosis |
+| **gcloud** | 595.0.0 | Google Cloud CLI, likewise |
+| **kubectl** | 1.37.4 | Diagnosis of cluster stacks |
+| **helm** | 4.3.3 | Diagnosis of `helm_release` stacks |
 | **jq**, **git**, **make**, **python3** | Alpine 3.21 packages | Used by the pipelines and by each repository's `Makefile` |
 
 `tflint` and `checkov` are deliberately the same versions as in `martoc/terraform-tools`, so a
@@ -84,10 +89,15 @@ Nothing is installed unverified; a mismatch fails the build.
 | tflint | The release's own `checksums.txt` |
 | azcopy | A SHA-256 pinned per architecture in the `Dockerfile` (the project publishes no checksum file) |
 | checkov | Version pinned; installed from PyPI by pip |
+| kubectl | The release's own `.sha256` |
+| helm | The release's own `.sha256sum` |
+| gcloud | A SHA-256 pinned per architecture in the `Dockerfile` (no checksum file is published beside the archive) |
+| az | Version pinned; installed from PyPI by pip into its own virtual environment, `/opt/az` |
+| aws | Alpine's signed package; the version is whatever Alpine 3.21 carries |
 
 ## Changing a version
 
-1. Change the `ARG` in the `Dockerfile`. For azcopy, change both digests as well.
+1. Change the `ARG` in the `Dockerfile`. For azcopy and gcloud, change both digests as well.
 2. Update the tables in this file and in `README.md`.
 3. Build both architectures locally and run each tool's version command before opening the
    pull request:
@@ -96,7 +106,8 @@ Nothing is installed unverified; a mismatch fails the build.
    for arch in amd64 arm64; do
      docker build --platform linux/${arch} -t opentofu-tools:test-${arch} .
      docker run --rm --platform linux/${arch} opentofu-tools:test-${arch} \
-       sh -c 'tofu version; tflint --version; checkov --version; azcopy --version'
+       sh -c 'tofu version; tflint --version; checkov --version; azcopy --version; \
+              aws --version; az version; gcloud version; kubectl version --client; helm version'
    done
    ```
 
@@ -109,3 +120,15 @@ without a decision to do so.
 - [TFLint Documentation](https://github.com/terraform-linters/tflint)
 - [Checkov Documentation](https://www.checkov.io/)
 - [AzCopy Documentation](https://learn.microsoft.com/azure/storage/common/storage-use-azcopy-v10)
+
+## The cloud and cluster CLIs
+
+`aws`, `az`, `gcloud`, `kubectl` and `helm` are in the image so that **one image runs every
+stack**: a provider that authenticates by running a command (`exec` in a `kubernetes` or
+`helm` provider block) finds that command here.
+
+They are not how the pipelines log in. `iac-service.yml` and `iac-deployment.yml` exchange
+the job's OIDC token natively and call none of them.
+
+The price is size: the image is far larger than `martoc/terraform-tools`, and every job
+pulls it. That was accepted in preference to keeping a slim and a full image in step.

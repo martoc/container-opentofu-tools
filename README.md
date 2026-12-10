@@ -3,7 +3,8 @@
 # container-opentofu-tools
 
 Docker image with OpenTofu tools for validation, linting, security scanning, planning and
-applying. Includes tofu, tflint, checkov and azcopy.
+applying. Includes tofu, tflint, checkov and azcopy, and the AWS, Azure and Google Cloud
+CLIs with kubectl and helm, so one image runs every stack.
 
 It sits beside [`container-terraform-tools`](https://github.com/martoc/container-terraform-tools)
 (HashiCorp Terraform) and `container-cloudformation-tools`; neither is changed by it.
@@ -46,6 +47,11 @@ docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest 
 | tflint | 0.54.0 | Linting |
 | checkov | 3.2.495 | Security scanning |
 | azcopy | 10.34.2 | Saved-plan store access |
+| aws | 2.22.10 | Provider `exec` authentication (EKS) |
+| az | 2.94.1 | Azure CLI |
+| gcloud | 595.0.0 | Google Cloud CLI |
+| kubectl | 1.37.4 | Cluster diagnosis |
+| helm | 4.3.3 | Release diagnosis |
 
 ## Licence
 
