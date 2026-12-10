@@ -1,0 +1,19 @@
+---
+name: Build & Deploy
+
+on:
+  push:
+    branches:
+      - main
+      - release/**
+  pull_request:
+    branches:
+      - main
+      - release/**
+
+jobs:
+  container-image:
+    permissions:
+      contents: write
+    uses: martoc/workflow-container-image/.github/workflows/default.yml@v0
+    secrets: inherit
