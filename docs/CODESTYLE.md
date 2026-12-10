@@ -6,7 +6,7 @@ Code should be formatted using editorconfig. The configuration file is located a
 
 ### Key Guidelines
 
-- Use 2 spaces for indentation in YAML and Dockerfile
+- Use 2 spaces for indentation in YAML and 4 in the Dockerfile, as `.editorconfig` sets
 - Avoid trailing whitespace
 - Ensure files end with a newline
 

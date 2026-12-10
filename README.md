@@ -55,4 +55,4 @@ docker run --rm -v $(pwd):/workspace -w /workspace ghcr.io/martoc/opentofu-tools
 
 ## Licence
 
-This project is licenced under the MIT Licence - see the [LICENCE](LICENSE) file for details.
+This project is licenced under the MIT Licence - see the [LICENSE](LICENSE) file for details.

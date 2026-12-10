@@ -132,3 +132,10 @@ the job's OIDC token natively and call none of them.
 
 The price is size: the image is far larger than `martoc/terraform-tools`, and every job
 pulls it. That was accepted in preference to keeping a slim and a full image in step.
+
+## The image runs as root
+
+No `USER` is set, on purpose. GitHub Actions requires a job container to run as root: the
+runner mounts the workspace and its own tooling into the container and writes to them as
+root, and a non-root image fails at checkout. The cloud credentials a job holds are
+short-lived OIDC tokens scoped to that job.
