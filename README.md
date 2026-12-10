@@ -1,2 +1,52 @@
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 # container-opentofu-tools
-Container image with OpenTofu tools for validation, linting, planning and applying (tofu, tflint, checkov and azcopy)
+
+Docker image with OpenTofu tools for validation, linting, security scanning, planning and
+applying. Includes tofu, tflint, checkov and azcopy.
+
+It sits beside [`container-terraform-tools`](https://github.com/martoc/container-terraform-tools)
+(HashiCorp Terraform) and `container-cloudformation-tools`; neither is changed by it.
+
+## Features
+
+- OpenTofu validation, formatting, plan and apply
+- Static analysis and linting with TFLint
+- Infrastructure security scanning with Checkov
+- AzCopy for the saved-plan store in Azure Blob Storage
+- Every download verified against a checksum at build time
+- Multi-architecture support (amd64, arm64)
+- Lightweight Alpine-based image
+
+## Quick Start
+
+```bash
+docker pull martoc/opentofu-tools:latest
+
+# Validate configuration
+docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest tofu validate
+
+# Lint with tflint
+docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest tflint
+
+# Security scan
+docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest checkov -d .
+```
+
+## Documentation
+
+- [Usage Guide](./docs/USAGE.md) - Detailed usage instructions and examples
+- [Code Style](./docs/CODESTYLE.md) - Code style guidelines for contributors
+
+## Installed Tools
+
+| Tool | Version | Purpose |
+|------|---------|---------|
+| tofu | 1.13.11 | Infrastructure as code |
+| tflint | 0.54.0 | Linting |
+| checkov | 3.2.495 | Security scanning |
+| azcopy | 10.34.2 | Saved-plan store access |
+
+## Licence
+
+This project is licenced under the MIT Licence - see the [LICENCE](LICENSE) file for details.
