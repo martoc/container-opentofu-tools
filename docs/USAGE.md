@@ -7,7 +7,7 @@ beside it: validation, linting, security scanning, planning and applying. It is 
 `nodals-ai/workflow-terraform` v1 pipelines run in, and the one to use locally so a laptop and
 CI run the same binary.
 
-It sits beside `martoc/terraform-tools`, which carries HashiCorp Terraform and is not changed
+It sits beside the `martoc/terraform-tools` image (repository `martoc/container-terraform-tools`), which carries HashiCorp Terraform and is not changed
 by this image.
 
 ## Installed Tools

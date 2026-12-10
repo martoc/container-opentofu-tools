@@ -105,3 +105,16 @@ ENV CLOUDSDK_PYTHON=/usr/bin/python3 \
     AZURE_CORE_COLLECT_TELEMETRY=false \
     PATH=/opt/google-cloud-sdk/bin:${PATH}
 RUN ln -s /opt/az/bin/az /usr/bin/az
+
+# Smoke test: the build fails, on each architecture, if any tool cannot start. A binary can
+# be present and still broken at run time (azcopy without gcompat is one), and nothing else
+# runs the image before it is published.
+RUN tofu version && \
+    tflint --version && \
+    checkov --version && \
+    azcopy --version && \
+    aws --version && \
+    az version && \
+    gcloud version && \
+    kubectl version --client && \
+    helm version --short
