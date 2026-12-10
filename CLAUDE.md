@@ -21,6 +21,10 @@ not add Terraform here or OpenTofu there.
   `checksums.txt`, kubectl and helm against their releases' checksum files, azcopy and gcloud
   against the per-architecture digests in the `Dockerfile`. Never add
   a tool that is fetched and installed unchecked.
+- **The two pip installs are the exception.** checkov and the Azure CLI are pinned by
+  version, but their dependencies are resolved at build time and are not hash-pinned, so two
+  builds of the same commit can differ. A hash-locked constraints file per architecture is
+  the fix and has not been done.
 - **tflint and checkov track `container-terraform-tools`.** They are the same versions on
   purpose, so a repository changing image changes only the binary.
 - **The cloud CLIs are there for provider `exec` authentication, not for pipeline logins.**
