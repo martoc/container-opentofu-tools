@@ -1,0 +1,23 @@
+---
+name: Build & Deploy
+
+on:
+  push:
+    branches:
+      - main
+      - release/**
+  pull_request:
+    branches:
+      - main
+      - release/**
+
+jobs:
+  container-image:
+    # Published to the GitHub Container Registry as ghcr.io/martoc/opentofu-tools, with the
+    # workflow's own token: no registry secret is stored.
+    permissions:
+      contents: write
+      packages: write
+    # Pinned to a commit: github.yml is not in the v0 tag, and a moving branch would let a
+    # change there reach a job holding packages: write without review here.
+    uses: martoc/workflow-container-image/.github/workflows/github.yml@4c19cc6c477f86301954b6f0036eee6d22efeaa8 # main, 2026-12-10

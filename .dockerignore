@@ -1,0 +1,14 @@
+# The build needs only the Dockerfile: nothing is copied from the context.
+.git
+.github
+.gitignore
+.editorconfig
+.DS_Store
+.env
+.env.*
+.vscode/
+.idea/
+*.log
+*.md
+docs/
+LICENSE
