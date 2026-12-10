@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-The container image `martoc/opentofu-tools`: OpenTofu plus tflint, checkov, azcopy, the three
+The container image `ghcr.io/martoc/opentofu-tools`: OpenTofu plus tflint, checkov, azcopy, the three
 cloud CLIs, kubectl and helm on
 Alpine. It is what the `nodals-ai/workflow-terraform` `iac-*` pipelines run in. The repository is
 one `Dockerfile`; there is no application code and no build system beyond Docker.
@@ -45,4 +45,6 @@ in [docs/USAGE.md](docs/USAGE.md#changing-a-version).
 
 `.github/workflows/main.yml` calls `martoc/workflow-container-image`. A merge to `main` tags
 the commit from its Conventional Commit message, builds `linux/amd64` and `linux/arm64`, and
-pushes to Docker Hub. It needs the `DOCKER_USERNAME` and `DOCKER_PASSWORD` secrets.
+pushes to the GitHub Container Registry as `ghcr.io/martoc/opentofu-tools`, using the
+workflow's own token (`packages: write`). There is no registry secret, and it is not
+published to Docker Hub.

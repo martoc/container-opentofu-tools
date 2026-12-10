@@ -31,7 +31,7 @@ repository moving from one image to the other changes one thing: the binary.
 ## Quick Start
 
 ```bash
-docker pull martoc/opentofu-tools:latest
+docker pull ghcr.io/martoc/opentofu-tools:latest
 ```
 
 ## Examples
@@ -42,32 +42,32 @@ docker pull martoc/opentofu-tools:latest
 upgraded by accident:
 
 ```bash
-docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest \
+docker run --rm -v $(pwd):/workspace -w /workspace ghcr.io/martoc/opentofu-tools:latest \
   tofu init -lockfile=readonly
 ```
 
 ### Validate
 
 ```bash
-docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest tofu validate
+docker run --rm -v $(pwd):/workspace -w /workspace ghcr.io/martoc/opentofu-tools:latest tofu validate
 ```
 
 ### Format
 
 ```bash
-docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest tofu fmt -recursive
+docker run --rm -v $(pwd):/workspace -w /workspace ghcr.io/martoc/opentofu-tools:latest tofu fmt -recursive
 ```
 
 ### Lint with TFLint
 
 ```bash
-docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest tflint
+docker run --rm -v $(pwd):/workspace -w /workspace ghcr.io/martoc/opentofu-tools:latest tflint
 ```
 
 ### Security Scanning with Checkov
 
 ```bash
-docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest checkov -d .
+docker run --rm -v $(pwd):/workspace -w /workspace ghcr.io/martoc/opentofu-tools:latest checkov -d .
 ```
 
 ### Check the version a repository expects
@@ -75,7 +75,7 @@ docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest 
 A repository's `.opentofu-version` must equal the version in the image:
 
 ```bash
-docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest \
+docker run --rm -v $(pwd):/workspace -w /workspace ghcr.io/martoc/opentofu-tools:latest \
   sh -c 'test "$(tofu version -json | jq -r .terraform_version)" = "$(cat .opentofu-version)"'
 ```
 

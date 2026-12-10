@@ -22,16 +22,16 @@ It sits beside [`container-terraform-tools`](https://github.com/martoc/container
 ## Quick Start
 
 ```bash
-docker pull martoc/opentofu-tools:latest
+docker pull ghcr.io/martoc/opentofu-tools:latest
 
 # Validate configuration
-docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest tofu validate
+docker run --rm -v $(pwd):/workspace -w /workspace ghcr.io/martoc/opentofu-tools:latest tofu validate
 
 # Lint with tflint
-docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest tflint
+docker run --rm -v $(pwd):/workspace -w /workspace ghcr.io/martoc/opentofu-tools:latest tflint
 
 # Security scan
-docker run --rm -v $(pwd):/workspace -w /workspace martoc/opentofu-tools:latest checkov -d .
+docker run --rm -v $(pwd):/workspace -w /workspace ghcr.io/martoc/opentofu-tools:latest checkov -d .
 ```
 
 ## Documentation

@@ -13,7 +13,9 @@ on:
 
 jobs:
   container-image:
+    # Published to the GitHub Container Registry as ghcr.io/martoc/opentofu-tools, with the
+    # workflow's own token: no registry secret is stored.
     permissions:
       contents: write
-    uses: martoc/workflow-container-image/.github/workflows/default.yml@v0
-    secrets: inherit
+      packages: write
+    uses: martoc/workflow-container-image/.github/workflows/github.yml@main
