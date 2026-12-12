@@ -25,6 +25,10 @@ not add Terraform here or OpenTofu there.
   version, but their dependencies are resolved at build time and are not hash-pinned, so two
   builds of the same commit can differ. A hash-locked constraints file per architecture is
   the fix and has not been done.
+- **The tflint rule sets are baked in** (`tflint-rule-sets.txt`, one `<name> <version>` per
+  line, installed under `/opt/tflint/plugins`, `TFLINT_PLUGIN_DIR`). They must cover every
+  version a stack repository pins in `.tflint.hcl`: a missing one is not an error, it is
+  silently downloaded at run time, which is the rate-limited request this exists to avoid.
 - **tflint and checkov track `container-terraform-tools`.** They are the same versions on
   purpose, so a repository changing image changes only the binary.
 - **The cloud CLIs are there for provider `exec` authentication, not for pipeline logins.**

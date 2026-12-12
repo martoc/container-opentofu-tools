@@ -36,6 +36,24 @@ RUN wget -q https://github.com/terraform-linters/tflint/releases/download/v${TFL
     mv tflint /usr/bin/tflint && \
     chmod +x /usr/bin/tflint
 
+# TFLint rule sets, each verified against its release's checksums.txt. `tflint --init` asks
+# the GitHub API for a rule set it does not find, and that request is refused when the
+# caller's address has used its hourly allowance; with the pinned versions already in the
+# plugin directory it asks for nothing.
+COPY tflint-rule-sets.txt .
+RUN grep -Ev '^(#|$)' tflint-rule-sets.txt | while read -r name version; do \
+      base="https://github.com/terraform-linters/tflint-ruleset-${name}/releases/download/v${version}" && \
+      dir="/opt/tflint/plugins/github.com/terraform-linters/tflint-ruleset-${name}/${version}" && \
+      mkdir -p "${dir}" rs && cd rs && \
+      wget -q "${base}/tflint-ruleset-${name}_linux_${TARGETARCH}.zip" && \
+      wget -q "${base}/checksums.txt" && \
+      grep " tflint-ruleset-${name}_linux_${TARGETARCH}.zip\$" checksums.txt | sha256sum -c - && \
+      unzip -q "tflint-ruleset-${name}_linux_${TARGETARCH}.zip" -d "${dir}" && \
+      chmod +x "${dir}/tflint-ruleset-${name}" && \
+      cd .. && rm -rf rs || exit 1; \
+    done && \
+    test "$(find /opt/tflint/plugins -type f -name 'tflint-ruleset-*' | wc -l)" -eq "$(grep -Evc '^(#|$)' tflint-rule-sets.txt)"
+
 # azcopy: reads and writes the plan store.
 RUN if [ "${TARGETARCH}" = "arm64" ]; then AZCOPY_SHA256="${AZCOPY_SHA256_ARM64}"; else AZCOPY_SHA256="${AZCOPY_SHA256_AMD64}"; fi && \
     wget -q https://github.com/Azure/azure-storage-azcopy/releases/download/v${AZCOPY_VERSION}/azcopy_linux_${TARGETARCH}_${AZCOPY_VERSION}.tar.gz && \
@@ -90,6 +108,7 @@ RUN python3 -m venv /opt/checkov && \
     ln -s /opt/checkov/bin/checkov /usr/bin/checkov
 
 COPY --from=build /usr/bin/tflint /usr/bin/tflint
+COPY --from=build /opt/tflint/plugins /opt/tflint/plugins
 COPY --from=build /usr/bin/tofu /usr/bin/tofu
 COPY --from=build /usr/bin/azcopy /usr/bin/azcopy
 COPY --from=build /usr/bin/kubectl /usr/bin/kubectl
@@ -100,6 +119,7 @@ COPY --from=build /opt/az /opt/az
 # The cloud CLIs are for the providers' exec authentication and for diagnosis. The pipelines'
 # own logins stay OIDC-native and call none of them.
 ENV CLOUDSDK_PYTHON=/usr/bin/python3 \
+    TFLINT_PLUGIN_DIR=/opt/tflint/plugins \
     CLOUDSDK_CORE_DISABLE_PROMPTS=1 \
     CLOUDSDK_COMPONENT_MANAGER_DISABLE_UPDATE_CHECK=1 \
     AZURE_CORE_COLLECT_TELEMETRY=false \

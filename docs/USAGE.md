@@ -28,6 +28,19 @@ by this image.
 `tflint` and `checkov` are deliberately the same versions as in `martoc/terraform-tools`, so a
 repository moving from one image to the other changes one thing: the binary.
 
+### TFLint rule sets
+
+The rule sets the stack repositories pin in `.tflint.hcl` (`terraform`, `aws`, `azurerm`,
+`google`) are in the image, under `/opt/tflint/plugins`, which `TFLINT_PLUGIN_DIR` points at.
+The versions are listed in `tflint-rule-sets.txt`. `tflint --init` then finds them and
+downloads nothing, in CI and locally. Without them it asks the GitHub API on every run and is
+refused with `403 API rate limit exceeded` once the caller's address has used its hourly
+allowance.
+
+A repository pinning a version that is not in the list still works: `tflint --init` fetches
+that one from GitHub as before. To bake a new version in, add a line to
+`tflint-rule-sets.txt` and release the image.
+
 ## Quick Start
 
 ```bash
@@ -87,6 +100,7 @@ Nothing is installed unverified; a mismatch fails the build.
 |------|------------------|
 | tofu | The release's own `tofu_<version>_SHA256SUMS` |
 | tflint | The release's own `checksums.txt` |
+| tflint rule sets | Each release's own `checksums.txt` |
 | azcopy | A SHA-256 pinned per architecture in the `Dockerfile` (the project publishes no checksum file) |
 | checkov | Version pinned; installed from PyPI by pip |
 | kubectl | The release's own `.sha256` |
