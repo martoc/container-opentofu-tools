@@ -1,0 +1,13 @@
+# TFLint rule sets baked into the image, one "<name> <version>" per line: every version a
+# stack repository pins in its .tflint.hcl. With these in place `tflint --init` downloads
+# nothing; a version missing here is still fetched from GitHub at run time.
+terraform 0.9.1
+terraform 0.13.0
+terraform 0.15.0
+aws 0.44.0
+aws 0.45.0
+aws 0.50.0
+azurerm 0.28.0
+azurerm 0.32.0
+google 0.30.0
+google 0.39.0

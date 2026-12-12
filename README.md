@@ -45,6 +45,7 @@ docker run --rm -v $(pwd):/workspace -w /workspace ghcr.io/martoc/opentofu-tools
 |------|---------|---------|
 | tofu | 1.13.11 | Infrastructure as code |
 | tflint | 0.54.0 | Linting |
+| tflint rule sets | see `tflint-rule-sets.txt` | Baked in, so `tflint --init` downloads nothing |
 | checkov | 3.2.495 | Security scanning |
 | azcopy | 10.34.2 | Saved-plan store access |
 | aws | 2.22.10 | Provider `exec` authentication (EKS) |
